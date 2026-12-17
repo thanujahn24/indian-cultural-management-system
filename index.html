@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Cultural Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Opening page -->
+  <section id="opening" class="opening">
+    <div class="flower" aria-hidden="true">🌸</div>
+    <p class="eyebrow">LEARN • EXPLORE • PRESERVE</p>
+    <h1>Indian Cultural<br>Management System</h1>
+    <p class="tagline">Discover • Learn • Preserve Our Culture</p>
+    <button type="button" onclick="enterWebsite()">
+    CLICK ME 😊
+</button>
+  </section>
+
+  <!-- Choose account -->
+  <main id="accountChoice" class="page hidden">
+    <div class="page-heading">
+      <span class="eyebrow">WELCOME TO OUR CULTURAL COMMUNITY</span>
+      <h1>Choose Your Account 🇮🇳</h1>
+      <p>Are you here to learn or to teach?</p>
+    </div>
+    <div class="role-grid">
+      <article class="role-card">
+        <div class="role-icon">🎓</div>
+        <h2>Student</h2>
+        <p>Explore traditional Indian art forms and connect with teachers.</p>
+        <button class="primary-btn" onclick="chooseRole('student')">Continue as Student</button>
+      </article>
+      <article class="role-card">
+        <div class="role-icon">🧑‍🏫</div>
+        <h2>Teacher</h2>
+        <p>Share your knowledge and help preserve Indian culture.</p>
+        <button class="primary-btn" onclick="chooseRole('teacher')">Continue as Teacher</button>
+      </article>
+    </div>
+  </main>
+
+  <!-- Register / login -->
+  <main id="authPage" class="page hidden">
+    <button class="text-btn back-link" onclick="backToRoles()">← Back to account choice</button>
+    <div class="page-heading">
+      <span class="eyebrow">YOUR CULTURAL JOURNEY STARTS HERE</span>
+      <h1 id="authTitle">Student Account</h1>
+      <p>Create an account once, then log in with your username and password.</p>
+    </div>
+    <div class="auth-card">
+      <div class="tab-row">
+        <button id="registerTab" class="tab active" type="button" onclick="showRegister()">Register</button>
+        <button id="loginTab" class="tab" type="button" onclick="showLogin()">Login</button>
+      </div>
+
+      <form id="registerForm">
+        <h2>Create your account</h2>
+        <label for="regName">Full name</label>
+        <input id="regName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <div class="two-fields">
+          <div>
+            <label for="regAge">Age</label>
+            <input id="regAge" type="number" min="5" max="100" placeholder="Age" required>
+          </div>
+          <div>
+            <label for="regPhone">Phone number</label>
+            <input id="regPhone" type="tel" placeholder="Phone number" required>
+          </div>
+        </div>
+        <label for="regEmail">Email address</label>
+        <input id="regEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+        <div id="teacherActivityField" class="hidden">
+          <label for="regActivity">What do you teach?</label>
+          <select id="regActivity">
+            <option value="">Choose a cultural activity</option>
+          </select>
+        </div>
+        <label for="regUsername">Create username</label>
+        <input id="regUsername" type="text" placeholder="Choose a username" autocomplete="username" required>
+        <label for="regPassword">Create password</label>
+        <input id="regPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+        <button class="primary-btn full-btn" type="submit">Create Account</button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <h2>Welcome back!</h2>
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="primary-btn full-btn" type="submit">Login</button>
+      </form>
+      <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <!-- Student dashboard -->
+  <main id="studentDashboard" class="page hidden">
+    <nav class="navbar">
+      <a class="brand" href="#" onclick="showSection('studentDashboard'); return false;">Sanskriti<span> भारत</span></a>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="showSection('studentDashboard')">Home</button>
+        <button class="nav-btn" onclick="showSection('contactPage')">Contact Us</button>
+        <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+    <section class="welcome-banner">
+      <span class="eyebrow">NAMASTE 🙏</span>
+      <h1>Welcome, <span id="studentName"></span>!</h1>
+      <p>Discover the art, rhythm and stories of India's rich cultural heritage.</p>
+    </section>
+    <div class="section-title">
+      <div><span class="eyebrow">FIND SOMETHING YOU LOVE</span><h2>Explore Cultural Activities</h2></div>
+      <span class="activity-count">11 activities</span>
+    </div>
+    <div id="activityGrid" class="activity-grid"></div>
+  </main>
+
+  <!-- Teacher dashboard -->
+  <main id="teacherDashboard" class="page hidden">
+    <nav class="navbar">
+      <a class="brand" href="#" onclick="showSection('teacherDashboard'); return false;">Sanskriti<span> भारत</span></a>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="showSection('contactPage')">Contact Us</button>
+        <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+    <section class="welcome-banner">
+      <span class="eyebrow">NAMASTE, TEACHER 🙏</span>
+      <h1>Welcome, <span id="teacherName"></span>!</h1>
+      <p>Thank you for sharing your skills and preserving Indian traditions.</p>
+    </section>
+
+    <section class="profile-card" id="teacherProfile">
+     <div class="feature-box">
+    <h2>🎥 Upload Teaching Video</h2>
+
+    <form id="teacherVideoForm">
+        <input type="text" id="videoTitle"
+            placeholder="Enter video title" required>
+
+        <textarea id="videoDescription"
+            placeholder="Enter video description" required></textarea>
+
+        <select id="videoActivity" required>
+            <option value="">Select Activity</option>
+            <option>Kathputli</option>
+            <option>Bharatanatyam</option>
+            <option>Kathak</option>
+            <option>Kuchipudi</option>
+            <option>Odissi</option>
+            <option>Bhangra</option>
+            <option>Garba</option>
+            <option>Rangoli</option>
+            <option>Madhubani Painting</option>
+            <option>Pottery</option>
+            <option>Warli Painting</option>
+        </select>
+
+        <input type="file" id="videoFile"
+            accept="video/*" required>
+
+        <button type="submit">Upload Video</button>
+        <p id="videoUploadMessage"></p>
+    </form>
+</div>
+
+<div class="feature-box">
+    <h2>💬 Student Messages</h2>
+    <div id="teacherMessages"></div>
+</div>   
+    </section>
+  </main>
+
+  <!-- Activity details -->
+  <main id="activityDetails" class="page hidden">
+    <button class="text-btn back-link" onclick="showSection('studentDashboard')">← Back to activities</button>
+    <section id="activityInfo" class="activity-detail-banner"></section>
+    <h2 class="center-heading">Teachers for this activity</h2>
+    <div id="teacherList" class="teacher-grid"></div>
+    <div class="feature-box">
+    <h2>🎬 Learning Videos</h2>
+    <div id="activityVideos"></div>
+</div>
+  </main>
+
+  <!-- Contact -->
+  <main id="contactPage" class="page hidden">
+    <button class="text-btn back-link" onclick="goBack()">← Back</button>
+    <section class="contact-card">
+      <div class="role-icon">🌼</div>
+      <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+      <h1>Contact Us</h1>
+      <p>Indian Cultural Management System</p>
+      <p>Learn • Explore • Experience • Preserve</p>
+      <div class="contact-details">
+        <p><strong>Email:</strong> Add your project email here</p>
+        <p><strong>Phone:</strong> Add your project contact number here</p>
+      </div>
+      <p class="small-note">Replace the sample contact details with your own project details before submission.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">Made with ❤️ to celebrate India's cultural heritage.</footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
